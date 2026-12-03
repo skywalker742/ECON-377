@@ -459,6 +459,23 @@ VarY <- sum(p * yv^2) - EY^2
 CovXY / sqrt(VarX * VarY)               # Cor(X, Y) (This gives Cor(X, Y))
 CovXY / VarX                            # This gives population regression slope beta1
 
+#The simple regression of y on x1 gives β̃1 = -1.72. The multiple regression gives β̂2 = 0.91, and regressing x2 on x1 gives δ̃1 = -0.14. Find β̂1. (round to the hundredths)
+
+#Find B1_hat
+
+B1_tilde = -1.72
+B2_hat = 0.91
+sigma1_tilde = -0.14
+B1_hat = B1_tilde - B2_hat * sigma1_tilde
+round(B1_hat, 2)
+
+#In the population, score = β0 + β1hours + β2job + U with β2 = -0.92. You omit job; regressing job on hours gives δ̃1 = -0.51. What is Bias(β̃1)? (round to the hundredths)
+
+#Bias(B1_tilde)
+B2 = -0.92
+sigma1_tilde = -0.51
+Bias_B1_tilde = B2 * sigma1_tilde
+round(Bias_B1_tilde, 2)
 
 #Find sse(Bhat_j)
 
@@ -802,3 +819,23 @@ round(reg , 2)
 data(wage1)
 reg = lm(wage ~ educ, data = wage1)
 reg$residual[19]
+
+data(wage1)
+reg = lm(log(wage) ~ educ + exper + tenure, data = wage1)
+summary(reg)
+b0 = reg$coefficients[1]
+b1 = reg$coefficients[2]
+b2 = reg$coefficients[3]
+b3 = reg$coefficients[4]
+
+
+(b1* 2 + b3 * 6) * 100
+
+data(hprice1)
+reg = lm(price ~ sqrft + bdrms, data = hprice1)
+b0 = reg$coefficients[1]
+b1 = reg$coefficients[2]
+b2 = reg$coefficients[3]
+
+b0 + b1 * 1900 + b2 * 2
+-0.85
