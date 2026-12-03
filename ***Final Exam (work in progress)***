@@ -429,7 +429,7 @@ SLR = lm(hsGPA ~ ACT, data = gpa1)
 MLR$coefficients["hsGPA"] * SLR$coefficients["ACT"]
 round(MLR$coefficients["hsGPA"] * SLR$coefficients["ACT"], 4)
 
-
+# Find B_2_hat times Sigma_1_Tilde
 data(hprice1)
 MLR = lm(price ~ sqrft + lotsize, data = hprice1)
 SLR = lm(lotsize ~ sqrft, data = hprice1)
@@ -469,6 +469,7 @@ sigma1_tilde = -0.14
 B1_hat = B1_tilde - B2_hat * sigma1_tilde
 round(B1_hat, 2)
 
+
 #In the population, score = β0 + β1hours + β2job + U with β2 = -0.92. You omit job; regressing job on hours gives δ̃1 = -0.51. What is Bias(β̃1)? (round to the hundredths)
 
 #Bias(B1_tilde)
@@ -476,6 +477,7 @@ B2 = -0.92
 sigma1_tilde = -0.51
 Bias_B1_tilde = B2 * sigma1_tilde
 round(Bias_B1_tilde, 2)
+
 
 #Find sse(Bhat_j)
 
@@ -839,3 +841,58 @@ b2 = reg$coefficients[3]
 
 b0 + b1 * 1900 + b2 * 2
 -0.85
+
+#Data: wage2 (wage = monthly earnings; educ = years of education; IQ = IQ score). The simple regression of wage on educ leaves out IQ. Run lm(wage ~ educ + IQ) and lm(IQ ~ educ). Compute β̂2·δ̃1. (round to the hundredths)
+
+# Ommited Variables Bias // Find B_2_hat * Sigma_1_Tilde
+data(wage2)
+MLR = lm(wage ~ educ + IQ, data = wage2)
+SLR = lm(IQ ~ educ, data = wage2)
+
+MLR$coefficients["IQ"] * SLR$coefficients["educ"]
+round(MLR$coefficients["IQ"] * SLR$coefficients["educ"], 2)
+
+#Data: discrim (psoda, prpblck, income, prppov; some restaurants have missing values). Run reg <- lm(log(psoda) ~ prpblck + log(income) + prppov, data = discrim). How many degrees of freedom does the regression have?
+
+#Degrees of Freedom
+reg <- lm(log(psoda) ~ prpblck + log(income) + prppov, data = discrim)
+summary(reg) 
+reg$df.residual
+
+#An estimate is β̂j = -2.3 with se(β̂j) = 0.36. Find the t-statistic for H0: βj = 0. (round to the hundredths)
+
+#Find the t statistic
+
+B_j_hat = -2.3
+H0 = 0
+se_bj_hat = 0.36
+t = (B_j_hat - H0) / se_bj_hat
+t
+round(t, 2)
+#Data: bwght (bwght = birth weight in ounces; cigs = cigarettes the mother smoked per day while pregnant; faminc = family income in thousands of dollars). Run reg <- lm(bwght ~ cigs + faminc, data = bwght). Find the t-statistic for H0: βcigs = 0. (round to the hundredths)
+
+#Find t statistic from a regression
+reg <- lm(bwght ~ cigs + faminc, data = bwght)
+s = summary(reg)$coefficients
+s             # Use this to make sure you get the right t value 
+t = s[2,3]
+round(t,2)
+
+#For a test of H0: βj = 0 against H1: βj > 0 at the 5% level with df = 73, find the critical value c. (round to the hundredths)
+
+# Find c (One Sided Test Right Side)
+
+alpha = 0.05
+c = qt(1-alpha, df = 73)
+round(c, 2)
+
+# Find c (One Sided Test Right Side) (Not Example Code)
+
+alpha = 0.05
+c = qt(1-alpha, df = 22)
+round(c, 2)
+
+reg <- lm(log(wage) ~ educ + exper + tenure, data = wage1)
+alpha = 0.05
+c = qt(1 - alpha, df = reg$df.residual)
+c
