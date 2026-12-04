@@ -869,6 +869,7 @@ se_bj_hat = 0.36
 t = (B_j_hat - H0) / se_bj_hat
 t
 round(t, 2)
+
 #Data: bwght (bwght = birth weight in ounces; cigs = cigarettes the mother smoked per day while pregnant; faminc = family income in thousands of dollars). Run reg <- lm(bwght ~ cigs + faminc, data = bwght). Find the t-statistic for H0: βcigs = 0. (round to the hundredths)
 
 #Find t statistic from a regression
@@ -882,13 +883,13 @@ round(t,2)
 
 # Find c (One Sided Test Right Side)
 
-alpha = 0.05
+alpha = 0.05     #Watch out for decimal places 0.05 vs 0.5 ***(5% v 50%)
 c = qt(1-alpha, df = 73)
 round(c, 2)
 
 # Find c (One Sided Test Right Side) (Not Example Code)
 
-alpha = 0.05
+alpha = 0.05       #Watch out for decimal places 0.05 vs 0.5 ***(5% v 50%)
 c = qt(1-alpha, df = 22)
 round(c, 2)
 
@@ -896,3 +897,95 @@ reg <- lm(log(wage) ~ educ + exper + tenure, data = wage1)
 alpha = 0.05
 c = qt(1 - alpha, df = reg$df.residual)
 c
+
+# Find c (Left Sided Test)
+alpha = 0.05       
+c = qt(alpha, df = 100)
+round(c, 2)
+
+# Find c (Two Sided Test)
+
+alpha = 0.05      
+c = qt(1 - alpha / 2, df = 85)
+c
+round(c,2)
+
+#A regression with df = 36 gives β̂j = -0.8 and se(β̂j) = 0.16. Test H0: βj = -1 against H1: βj > -1 at the 5% level.
+
+# Reject or Fail to Reject (For right sided test)
+
+#Getting t statistic
+B_j_hat = -0.8
+H0 = -1
+se_bj_hat = 0.16
+t = (B_j_hat - H0) / se_bj_hat
+t
+round(t, 2)
+
+#Getting c value
+alpha = 0.05      
+c = qt(1 - alpha, df = 36)
+c
+round(c,2)
+
+t > c # If False -> Fail to Reject
+
+
+#Data: hprice2 (price = median house price; nox = nitrogen oxide pollution; dist = weighted distance to employment centers; rooms = average rooms; stratio = student-teacher ratio). Run reg <- lm(log(price) ~ log(nox) + log(dist) + rooms + stratio, data = hprice2). Example 4.5: test whether the price elasticity with respect to nox equals −1: H0: βlog(nox) = -1 against H1: βlog(nox) ≠ -1. What do you conclude at the 5% level?
+
+#Calculate t statistic and determin for a 2 sided test
+
+#Calculate the t statistic by using formula 
+reg <- lm(log(price) ~ log(nox) + log(dist) + rooms + stratio, data = hprice2)
+s = summary(reg)$coefficients
+s
+t = (s[2,1] - (-1)) /  s[2,2]
+t
+
+#Calculate c value for a two sided test 
+alpha = 0.05       #Watch out for decimal places 0.05 vs 0.5 ***(5% v 50%)
+c = qt(1 - alpha / 2 , reg$df.residual )
+round(c, 2)
+
+#Then Determine if its significant
+abs(t) > c 
+
+
+
+reg <- lm(log(crime) ~ log(enroll), data = campus)
+
+s = summary(reg)$coefficients
+s
+t = (s[2,1] - (1)) /  s[2,2] # Change the number in parentheses what H0 is in the problem
+round(t, 2)
+
+
+#Calculate t statistic and determin for a 2 sided test
+
+#Calculate the t statistic by using formula 
+reg <- lm(colGPA ~ hsGPA + ACT + skipped, data = gpa1)
+s = summary(reg)$coefficients
+s
+t = (s[4,1] - (0)) /  s[4,2]
+t
+
+#Calculate c value for a two sided test 
+alpha = 0.01       #Watch out for decimal places 0.05 vs 0.5 ***(5% v 50%)
+c = qt(1 - alpha / 2 , reg$df.residual )
+round(c, 2)
+
+#Then Determine if its significant
+abs(t) > c 
+
+reg <- lm(log(psoda) ~ prpblck + log(income) + prppov, data = discrim)
+s = summary(reg)$coefficients
+s
+t = (s[2,1] - (0)) /  s[2,2]
+t
+round(t, 2)
+
+alpha = 0.05       #Watch out for decimal places 0.05 vs 0.5 ***(5% v 50%)
+c = qt(1 - alpha / 2 , reg$df.residual )
+round(c, 2)
+
+abs(t) > c
