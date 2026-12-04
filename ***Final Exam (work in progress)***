@@ -64,6 +64,15 @@ VarX * 3^2                               # Multiply by the Leading Term squared
 
 sqrt(VarX)                              # sd(X) (To find Standard Deviation)
 
+#X has the probability table below. Find E(4X + 9). (round to the hundredths)
+#x	0	3	5
+#P(X = x)	0.1	0.4	0.5
+
+xv <- c(0, 3, 5)                      # values X can take
+p <- c(0.1, 0.4, 0.5)               # their probabilities (must sum to 1)
+EX <- sum(p * xv)                        # E[X]
+4 * EX + 9
+
 ## Conditional versions: same recipe, using the probabilities GIVEN X = x
 yv <- c(10, 20, 40)
 pc <- c(0.5, 0.3, 0.2)
@@ -1035,53 +1044,20 @@ round(c, 2)
 xv <- c(0, 4, 8)                      # values X can take
 p <- c(0.2, 0.2, 0.6)               # their probabilities (must sum to 1)
 EX <- sum(p * xv)                        # E[X]
-EX * 2
-
 EX2 <- sum(p * xv^2)                     # E[X^2]
 VarX <- EX2 - EX^2                       # Var(X) = E[X^2] - (E[X])^2
 
-VarX * 3^2                               # Multiply by the Leading Term squared
 
-# 11.2 for Number 6
+#X has the probability table below. Find E(4X + 9). (round to the hundredths)
+#x	0	3	5
+#P(X = x)	0.1	0.4	0.5
 
-
-alpha = .1
-c = qt(1 - alpha, df = 51)
-round(c, 2)
-
-
-reg <- lm(log(psoda) ~ prpblck + log(income) + prppov, data = discrim)
-p = confint(reg, level = 0.99)
-p
-
-
-reg = lm(log(wage) ~ educ + exper + tenure, data = wage1)
-summary(reg)
-b0 = reg$coefficients[1]
-b1 = reg$coefficients[2]
-b2 = reg$coefficients[3]
-b3 = reg$coefficients[4]
-
-exp(b0 + b1*16 + b2*12 + b3*6)
-round(exp(b0 + b1*16 + b2*12 + b3*6), 2)
+xv <- c(0, 3, 5)                      # values X can take
+p <- c(0.1, 0.4, 0.5)               # their probabilities (must sum to 1)
+EX <- sum(p * xv)                        # E[X]
+4 * EX + 9
 
 
 reg <- lm(price ~ sqrft + bdrms + lotsize, data = hprice1)
-summary(reg)
 SSR <- sum(reg$residuals^2)             # unexplained
-sqrt(SSR/(84 - 3 - 1))
-
-
-reg <- lm(log(salary) ~ log(sales) + log(mktval) + ceoten, data = ceosal2)
-s = summary(reg)$coefficients
-s
-t = (s[3,1] - (0)) /  s[3,2]
-t
-round(t, 2)
-
-
-
-reg <- lm(log(wage) ~ educ + exper + tenure, data = wage1)
-alpha = .01
-c = qt(1 - alpha, reg$df.residual)
-round(c, 2)
+sqrt(SSR / reg$df.residual)
