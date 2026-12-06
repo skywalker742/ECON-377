@@ -410,7 +410,7 @@ b0 + b1 *11 + b2 * 23 + b3 * 11
 
 -2.67 - (1.94 * 0.75)
 
-#Ommited Variables Bias
+#Ommited Variables Bias // OVB
 data(hprice1)
 MLR = lm(price ~ sqrft + lotsize, data = hprice1)
 SLR = lm(lotsize ~ sqrft, data = hprice1)
@@ -425,13 +425,6 @@ MLR = lm(colGPA ~ ACT + hsGPA, data = gpa1)
 SLR = lm(hsGPA ~ ACT, data = gpa1)
 
 MLR$coefficients["hsGPA"] * SLR$coefficients["ACT"]
-
-
-data("bwght")
-MLR = lm(bwght ~ cigs + faminc, data = bwght)
-SLR = lm(bwght ~ cigs, data = bwght)
-
-SLR$coefficients["cigs"] - MLR$coefficients["cigs"]
 
 
 #Data: gpa1 (colGPA = college GPA; ACT = ACT score; hsGPA = high-school GPA).
@@ -1096,3 +1089,71 @@ SSR <- 268
 SST <- SSE + SSR
 R2 = SSE / SST
 round(R2, 2)
+
+1.4 * (-5) - 2.9 * 8
+
+#Find B1 Tilde // B1_tilde // Ommited variable Bias
+
+B1_hat = 1.91
+B2_hat = 1.34
+sigma1_tilde = -0.35
+B1_tilde = B1_hat + B2_hat * sigma1_tilde
+round(B1_tilde, 2)
+
+alpha = .01
+c = qt(1 - alpha / 2, df = 60)
+round(c, 2)
+
+
+data(gpa1)
+MLR = lm(colGPA ~ ACT + hsGPA, data = gpa1)
+SLR = lm(hsGPA ~ ACT, data = gpa1)
+
+MLR$coefficients["hsGPA"] * SLR$coefficients["ACT"]
+
+MLR = lm(price ~ bdrms + sqrft, data = hprice1)
+SLR = lm(sqrft ~ bdrms, data = hprice1)
+
+MLR$coefficients["sqrft"] * SLR$coefficients["bdrms"] 
+round(MLR$coefficients["sqrft"] * SLR$coefficients["bdrms"], 2)
+
+
+
+
+#Data: wage2. For reg <- lm(wage ~ educ + exper + IQ, data = wage2) with Xj = educ, find Rj², the R² that enters se(β̂j). (round to the hundredths)
+
+#Find Rj2 , the R2 that enters se(Bj_hat) 
+#You have to regress what you want to find on the other independent variables
+
+reg <- lm(wage ~ educ + exper + IQ, data = wage2)
+sigma_hat <- sqrt(sum(reg$residuals^2) / reg$df.residual)
+SST_j <- sum((wage2$educ - mean(wage2$educ))^2)
+R2_j <- summary(lm(educ ~ exper + IQ, data = wage2))$r.squared
+se_bj_hat = sigma_hat / sqrt(SST_j * (1 - R2_j))
+round (se_bj_hat, 2)   #This is what you want
+
+
+summary(reg)$coefficients["educ", "Std. Error"]   # check
+
+#This is what you want
+
+
+#Data: hprice1. For reg <- lm(price ~ sqrft + bdrms + lotsize, data = hprice1) with Xj = bdrms, find se(β̂j) = σ̂/√[SSTj(1 − Rj²)], built piece by piece. (round to the hundredths)
+
+#In the R2_j step run a different regression with the other independent
+#variables on the one you want to find
+#ex: lm(bdrms ~ sqrft + lotsize, data = hprice1)
+
+reg <- lm(price ~ sqrft + bdrms + lotsize, data = hprice1)
+sigma_hat <- sqrt(sum(reg$residuals^2) / reg$df.residual)
+SST_j <- sum((hprice1$bdrms - mean(hprice1$bdrms))^2) #change this part to match data set and variable you want to find
+R2_j <- summary(lm(bdrms ~ sqrft + lotsize, data = hprice1))$r.squared 
+se_bj_hat = sigma_hat / sqrt(SST_j * (1 - R2_j))
+round (se_bj_hat, 2)
+
+reg <- lm(log(wage) ~ educ + exper + tenure, data = wage1)
+sigma_hat <- sqrt(sum(reg$residuals^2) / reg$df.residual)
+SST_j <- sum((wage1$tenure - mean(wage1$tenure))^2)
+R2_j <- summary(lm(tenure ~ educ + exper, data = wage1))$r.squared #New regression with model you want to find
+se_bj_hat = sigma_hat / sqrt(SST_j * (1 - R2_j))
+round (se_bj_hat, 2)
