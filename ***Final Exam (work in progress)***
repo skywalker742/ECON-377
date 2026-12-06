@@ -166,7 +166,8 @@ SSE0 / R20 - SSE0                       # SSR, from SSE and R^2  (SST = SSE / R^
 SSE <- 344
 SSR <- 93
 SST <- SSE + SSR
-round(SSE / SST, 2)
+R2 = SSE / SST
+round(R2, 2)
 
 ## ================= 10. REAL DATA (wooldridge) =================
 data("wage1")
@@ -1073,87 +1074,25 @@ round(c, 2)
 #x	0	1	2	3
 #P(X = x)	0.1	0.4	0.3	0.2
 
-xv <- c(4, 8, 10)                      # values X can take
-p <- c(0.4, 0.4, 0.2)               # their probabilities (must sum to 1)
+xv <- c(0, 2, 5)                      # values X can take
+p <- c(0.25, 0.25, 0.5)               # their probabilities (must sum to 1)
 EX <- sum(p * xv)                        # E[X]
 EX2 <- sum(p * xv^2)                     # E[X^2]
 VarX <- EX2 - EX^2                       # Var(X) = E[X^2] - (E[X])^2
 
-VarX
-VarX * 3^2                               # Multiply by the Leading Term squared
+VarX * 2^2                               # Multiply by the Leading Term squared
 
 
-#Find Critical Value of C at the 1% level
-alpha = .05
-c = qt(1 - alpha / 2, df = 119)
-round(c, 2)
+#Get R2 from SSE and SSR
+SSE <- 343
+SSR <- 268
+SST <- SSE + SSR
+R2 = SSE / SST
+round(R2, 2)
 
-# T stat
-B_j_hat = 0.88
-H0 = -1
-se_bj_hat = 0.78
-t = (B_j_hat - H0) / se_bj_hat
-t
-round(t, 2)
-
-#Ommited Variables Bias
-data(hprice1)
-MLR = lm(price ~ sqrft + lotsize, data = hprice1)
-SLR = lm(lotsize ~ sqrft, data = hprice1)
-
-MLR$coefficients["lotsize"] * SLR$coefficients["sqrft"] 
-
-(vote1)
-MLR = lm(voteA ~ log(expendA) + prtystrA, data = vote1)
-SLR = lm(prtystrA ~ log(expendA), data = vote1)
-
-MLR$coefficients["prtystrA"] * SLR$coefficients["log(expendA)"] 
-
-data(gpa1)
-MLR = lm(colGPA ~ ACT + hsGPA, data = gpa1)
-SLR = lm(hsGPA ~ ACT, data = gpa1)
-
-MLR$coefficients["hsGPA"] * SLR$coefficients["ACT"] 
-
-#14
-data(wage1)
-reg <- lm(price ~ sqrft + bdrms + lotsize, data = hprice1)
-summary(reg)$r.squared
-
-
-data(k401k)
-reg = lm(prate ~ mrate + age + totemp, data = k401k)
-alpha = .05
-c = qt(1 - alpha, reg$df.residual)
-round(c, 2)
-
-s = summary(reg)$coefficients
-s             # Use this to make sure you get the right t value 
-t = s[3,3]
-round(t,2)
-
-reg <- lm(bwght ~ cigs + faminc, data = bwght)
-s = summary(reg)$coefficients
-s             # Use this to make sure you get the right t value 
-
-#Data: k401k (prate = percent of eligible workers who participate in the firm's 401(k) retirement plan; mrate = the match rate: dollars the firm contributes per dollar the worker contributes; age = age of the plan in years; totemp = number of employees). Using the same regression, find the t-statistic for H0 : βmrate = 6.6. (round to the hundredths)
-
-#Find T stat when Ho differs
-
-data(k401k)
-reg = lm(prate ~ mrate + age + totemp, data = k401k)
-B_j_hat = s[2,1]
-H0 = 6.6
-se_bj_hat = s[2,2]
-t = (B_j_hat - H0) / se_bj_hat
-t
-round(t, 2)
-
-#P value
-round(2 * (1 - pt(abs(t), df = reg$df.residual)), 2)
-
-reg = lm(prate ~ mrate + age + totemp, data = k401k)
-p = confint(reg, level = 0.99)
-p
-p_lower = p[2,1] #Make sure you select the correct independent variable
-round(p_lower, 2)
+#Get R2 from SSE and SSR
+SSE <- 343
+SSR <- 268
+SST <- SSE + SSR
+R2 = SSE / SST
+round(R2, 2)
