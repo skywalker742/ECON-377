@@ -889,6 +889,19 @@ reg <- lm(log(psoda) ~ prpblck + log(income) + prppov, data = discrim)
 summary(reg) 
 reg$df.residual
 
+#Data: k401k (prate = percent of eligible workers who participate in the firm's 401(k) retirement plan; mrate = the match rate: dollars the firm contributes per dollar the worker contributes; age = age of the plan in years; totemp = number of employees). Using the same regression, find the t-statistic for H0 : βmrate = 6.6. (round to the hundredths)
+
+#Find T stat when Ho differs // T stat from regression
+
+data(k401k)
+reg = lm(prate ~ mrate + age + totemp, data = k401k)
+B_j_hat = s[2,1]
+H0 = 6.6
+se_bj_hat = s[2,2]
+t = (B_j_hat - H0) / se_bj_hat
+t
+round(t, 2)
+
 #An estimate is β̂j = -2.3 with se(β̂j) = 0.36. Find the t-statistic for H0: βj = 0. (round to the hundredths)
 
 #Find the t statistic
