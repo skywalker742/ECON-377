@@ -81,6 +81,17 @@ sum(pc * yv^2) - EYx^2                  # Var(Y | X = x)
 
 
 ## ================= 4. RULES FOR E, Var, Cov (no data needed) =================
+#E[X] = 1 and E[X²] = 26. Find the standard deviation of 2X + 7. (round to the hundredths)
+
+EX <- 1
+EX2 <- 26
+a <- 2   #Leading Term
+b <- 7   # Second Term
+a * EX + b                              # E[aX + b] = a E[X] + b          (the MEAN)
+a^2 * (EX2 - EX^2)                      # Var(aX + b) = a^2 Var(X)         (b drops out)
+abs(a) * sqrt(EX2 - EX^2)               # sd(aX + b) = |a| sd(X) 
+
+#SAME FORMULA FROM ABOVE
 EX <- 2
 EX2 <- 13
 a <- 3
@@ -471,7 +482,7 @@ CovXY / VarX                            # This gives population regression slope
 
 #The simple regression of y on x1 gives β̃1 = -1.72. The multiple regression gives β̂2 = 0.91, and regressing x2 on x1 gives δ̃1 = -0.14. Find β̂1. (round to the hundredths)
 
-#Find B1_hat
+#Find B1_hat // B1 hat
 
 B1_tilde = -1.72
 B2_hat = 0.91
@@ -584,6 +595,8 @@ round(R2_j,2)
 #sigma_hat / sqrt(SST_j * (1 - R2_j)).
 
 #Look at easier way underneath
+
+#FIND THE Rj2, SST_j, or sigma_hat // Rj_2, SSTj, sigma hat
 
 data(hprice1)
 reg = lm(price ~ sqrft + bdrms + lotsize, data = hprice1)
@@ -776,11 +789,6 @@ MLR$coefficients["sqrft"] * SLR$coefficients["bdrms"]
 #------------------------------------------------------------------------
 ### NEW EXAM 3 Material from Problem Sets
 
-
-#Find Critical Value of C at the 5% level
-c = qt(0.975, df = 25)
-round(c, 2)
-
 #Find Critical Value of C at the 1% level
 alpha = .01
 c = qt(1 - alpha/2, df = 33)
@@ -885,6 +893,17 @@ reg <- lm(log(psoda) ~ prpblck + log(income) + prppov, data = discrim)
 summary(reg) 
 reg$df.residual
 
+#An estimate is β̂j = -2.3 with se(β̂j) = 0.36. Find the t-statistic for H0: βj = 0. (round to the hundredths)
+
+#Find the t statistic // T stat with values given
+
+B_j_hat = -2.3
+se_bj_hat = 0.36
+H0 = 0
+t = (B_j_hat - H0) / se_bj_hat
+t
+round(t, 2)
+
 #Data: meap93 (math10 = percent of 10th graders passing a math test; totcomp = average teacher compensation; staff = staff per 1,000 students; enroll = school enrollment). Run reg <- lm(math10 ~ log(totcomp) + log(staff) + log(enroll), data = meap93). In this regression, βlog(staff) is the coefficient on log(staff). Find the t-statistic for H0: βlog(staff) = -5. (round to the hundredths)
 
 #Find T stat when Ho differs // T stat from regression
@@ -895,17 +914,6 @@ t = (s[3,1] - (-5)) /  s[3,2]
 t
 round(t, 2)
 
-
-#An estimate is β̂j = -2.3 with se(β̂j) = 0.36. Find the t-statistic for H0: βj = 0. (round to the hundredths)
-
-#Find the t statistic
-
-B_j_hat = -2.3
-se_bj_hat = 0.36
-H0 = 0
-t = (B_j_hat - H0) / se_bj_hat
-t
-round(t, 2)
 
 #Data: bwght (bwght = birth weight in ounces; cigs = cigarettes the mother smoked per day while pregnant; faminc = family income in thousands of dollars). Run reg <- lm(bwght ~ cigs + faminc, data = bwght). Find the t-statistic for H0: βcigs = 0. (round to the hundredths)
 
@@ -1036,7 +1044,7 @@ abs(t) > c
 B_j_hat = 0.08
 se_bj_hat = 0.25
 H0 = 0.5
-t = (B_j_hat - (H0) / se_bj_hat)
+t = ((B_j_hat - (H0)) / se_bj_hat)
 t
 round(2 * (1 - pt(abs(t), df = 127)), 2) # Make sure to change Degrees of Freedom
 
@@ -1243,7 +1251,7 @@ t > c
 B_j_hat = 0.12
 se_bj_hat = 0.21
 H0 = 0.5
-t = (B_j_hat - H0) / se_bj_hat
+t = ((B_j_hat - (H0)) / se_bj_hat)
 t
 round(2 * (1 - pt(abs(t), df = 189)), 2) # Make sure to change Degrees of Freedom
 
@@ -1299,7 +1307,7 @@ round(B1_tilde, 2)
 B_j_hat = -0.62
 se_bj_hat = 0.13
 H0 = -1
-t = (B_j_hat - (H0) / se_bj_hat)
+t = ((B_j_hat - (H0)) / se_bj_hat)
 t
 round(2 * (1 - pt(abs(t), df = 121)), 2) # Make sure to change Degrees of Freedom
 
@@ -1346,3 +1354,164 @@ round(p_upper, 2)
 reg <- lm(math10 ~ log(totcomp) + log(staff) + log(enroll), data = meap93)
 p = confint(reg, level = 0.99)
 p #Is the given value in the CI, If so Fail To Reject
+
+
+
+######### MORE PRACTICE ######### 
+
+data(hprice1)
+reg <- lm(price ~ sqrft + bdrms + lotsize, data = hprice1)
+
+R2_j <- summary(lm(bdrms ~ sqrft + lotsize, data = hprice1))$r.squared
+R2_j
+round(R2_j,2)
+
+
+#E[X] = 1 and E[X²] = 26. Find the standard deviation of 2X + 7. (round to the hundredths)
+
+EX <- 1
+EX2 <- 26
+a <- 2   #Leading Term
+b <- 7   # Second Term
+a * EX + b                              # E[aX + b] = a E[X] + b          (the MEAN)
+a^2 * (EX2 - EX^2)                      # Var(aX + b) = a^2 Var(X)         (b drops out)
+abs(a) * sqrt(EX2 - EX^2)               # sd(aX + b) = |a| sd(X) 
+
+# EX X has the probability table below. Find Var(3X − 5). (round to the hundredths)
+#x	0	1	2	3
+#P(X = x)	0.1	0.4	0.3	0.2
+
+xv <- c(0, 1, 2, 3)                      # values X can take
+p <- c(0.1, 0.4, 0.3, 0.2)               # their probabilities (must sum to 1)
+EX <- sum(p * xv)                        # E[X]
+EX2 <- sum(p * xv^2)                     # E[X^2]
+VarX <- EX2 - EX^2                       # Var(X) = E[X^2] - (E[X])^2
+
+
+#Find Critical Value of C at the 1% level
+alpha = .01
+c = qt(alpha, df = 188)
+round(c, 2)
+
+
+#Find B1_hat // B1 hat
+
+B1_tilde = -1.33
+B2_hat = -1.33
+sigma1_tilde = 0.77
+B1_hat = B1_tilde - B2_hat * sigma1_tilde
+round(B1_hat, 2)
+
+#X has the probability table below. Find E(4X + 9). (round to the hundredths)
+#x	0	3	5
+#P(X = x)	0.1	0.4	0.5
+
+xv <- c(1, 2, 3)                      # values X can take
+p <- c(0.25, 0.25, 0.5)               # their probabilities (must sum to 1)
+EX <- sum(p * xv)                        # E[X]
+-5 * EX + 3
+
+#A regression with df = 127 gives β̂j = 0.08 and se(β̂j) = 0.25. Find the two-sided p-value for H0: βj = 0.5. (round to the hundredths)
+
+#Two sided P Values (Given df, Bj_hat, se(Bj_hat))
+
+#CHANGE DEGREES OF FREEDOM
+B_j_hat = -1.79
+se_bj_hat = 0.3
+H0 = -1
+t = ((B_j_hat - (H0)) / se_bj_hat)
+t
+round(2 * (1 - pt(abs(t), df = 38)), 2) # Make sure to change Degrees of Freedom
+
+reg <- lm(log(crime) ~ log(enroll), data = campus)
+s = summary(reg)$coefficients
+s
+t = (s[2,1] - (1)) /  s[2,2]
+t
+round(t, 2)
+
+reg <- lm(log(psoda) ~ prpblck + log(income) + prppov, data = discrim)
+reg$df.residual
+
+
+reg <- lm(math10 ~ log(totcomp) + log(staff) + log(enroll), data = meap93)
+s = summary(reg)$coefficients
+s
+t = (s[4,1] - (0)) /  s[4,2]
+t
+
+alpha = .05
+c = qt(alpha, reg$df.residual)
+round(c, 2)
+
+t<c
+
+#Two sided P Values (Given df, Bj_hat, se(Bj_hat))
+
+#CHANGE DEGREES OF FREEDOM
+B_j_hat = 1.32
+se_bj_hat = 0.39
+H0 = 0.2
+t = ((B_j_hat - (H0)) / se_bj_hat)
+t
+round(2 * (1 - pt(abs(t), df = 66)), 2)
+
+#Two sided P Values (Given df, Bj_hat, se(Bj_hat))
+
+#CHANGE DEGREES OF FREEDOM
+B_j_hat = -1.06
+se_bj_hat = 0.11
+H0 = -1
+t = ((B_j_hat - (H0)) / se_bj_hat)
+t
+round(2 * (1 - pt(abs(t), df = 31)), 2) # Make sure to change Degrees of Freedom
+
+
+B1_tilde = -1.33
+B2_hat = -1.58
+sigma1_tilde = 0.1
+B1_hat = B1_tilde - B2_hat * sigma1_tilde
+round(B1_hat, 2)
+
+#Find the t statistic // T stat with values given
+
+B_j_hat = 0.4
+se_bj_hat = 0.4
+H0 = 0.2
+t = (B_j_hat - H0) / se_bj_hat
+t
+round(t, 2)
+
+
+t = -1.61
+round(2 * (1 - pt(abs(t), df = 85)), 2) # Make sure to change Degrees of Freedom
+
+#Ommited Variables Bias // OVB
+data(hprice1)
+MLR = lm(price ~ sqrft + lotsize, data = hprice1)
+SLR = lm(lotsize ~ sqrft, data = hprice1)
+
+MLR$coefficients["lotsize"] * SLR$coefficients["sqrft"] 
+
+MLR = lm(colGPA ~ ACT, data = gpa1)
+SLR = lm(ACT ~ colGPA, data = gpa1)
+MLR$coefficients["ACT"] * SLR$coefficients["colGPA"] * 100
+
+reg = lm(log(wage) ~ educ + exper + tenure, data = wage1)
+b0 = reg$coefficients[1]
+b1 = reg$coefficients[2]
+b2 = reg$coefficients[3]
+b3 = reg$coefficients[4]
+exp(b0 + b1*11 + b2*3 + b3*4)
+100 * (b1*1 + b3*6)
+
+data(hprice1)
+MLR = lm(price ~ sqrft + lotsize, data = hprice1)
+SLR = lm(lotsize ~ sqrft, data = hprice1)
+
+MLR$coefficients["lotsize"] * SLR$coefficients["sqrft"]
+
+MLR = lm(wage ~ educ + IQ, data = wage2)
+SLR = lm(IQ ~ educ, wage2)
+
+MLR$coefficients["IQ"] * SLR$coefficients["educ"]
