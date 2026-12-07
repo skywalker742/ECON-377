@@ -187,7 +187,7 @@ mean(wage1$wage)                        # a column with $
 reg1 <- lm(wage ~ tenure, data = wage1) # y ~ x, data = the dataset
 reg1$coefficients
 reg1$residuals[2]                       # residual of the worker in row 2
-mean(wage1$wage[wage1$educ == 12])      # average wage among workers with educ = 12
+mean(wage1$wage[wage1$educ == 12])      # average wage among workers with educ = 12 // Conditional Mean
 
 
 ## ================= 11. UNITS OF MEASUREMENT =================
